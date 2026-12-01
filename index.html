@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Elegance — Titi's 18th Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-offwhite: #F5F5F5;
+      --ink-black: #0A0A0A;
+      --charcoal: #262626;
+      --muted-grey: #666666;
+      --pearl-white: #FFFFFF;
+      --pearl-shadow: rgba(0, 0, 0, 0.18);
+      --border-hairline: rgba(10, 10, 10, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0F0F0F;
+      color: var(--ink-black);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 12px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .invite-wrapper {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-offwhite) 100%);
+      border: 1px solid #D4D4D4;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      padding: 36px 26px 42px;
+      text-align: center;
+    }
+
+    /* Double vintage frame */
+    .invite-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid var(--border-hairline);
+      pointer-events: none;
+    }
+
+    .invite-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 0.5px solid rgba(10, 10, 10, 0.12);
+      pointer-events: none;
+    }
+
+    /* Top Satin Ribbon Corners */
+    .ribbon-top-left,
+    .ribbon-top-right {
+      position: absolute;
+      top: -12px;
+      width: 110px;
+      height: 18px;
+      background: linear-gradient(180deg, #242424 0%, #050505 50%, #1A1A1A 100%);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .ribbon-top-left {
+      left: -32px;
+      transform: rotate(-38deg);
+    }
+
+    .ribbon-top-right {
+      right: -32px;
+      transform: rotate(38deg);
+    }
+
+    /* Pearl Divider */
+    .pearl-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 18px auto;
+    }
+
+    .pearl-line {
+      height: 1px;
+      width: 48px;
+      background: var(--border-hairline);
+    }
+
+    .pearl {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E5E5E5 70%, #BDBDBD 100%);
+      box-shadow: 0 1px 2px var(--pearl-shadow);
+    }
+
+    .pearl.lg {
+      width: 8px;
+      height: 8px;
+    }
+
+    /* Satin Bow SVG */
+    .bow-header {
+      width: 64px;
+      height: 36px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted-grey);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .gossip-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    h1.main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 8px;
+    }
+
+    .sub-script {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .honoree-box {
+      margin: 18px 0;
+      padding: 18px 14px;
+      background: rgba(255, 255, 255, 0.8);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .honoree-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted-grey);
+      margin-bottom: 6px;
+    }
+
+    .honoree-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .milestone-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border: 1px solid var(--ink-black);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Hero Photo Frame */
+    .hero-photo-frame {
+      margin: 18px auto;
+      padding: 8px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      /* Remove the line below if you want full color photos */
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    .photo-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--muted-grey);
+      margin-top: 8px;
+    }
+
+    /* Two-Photo Editorial Strip */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .photo-card {
+      background: var(--bg-white);
+      padding: 6px 6px 14px;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      /* Remove the line below if you want full color photos */
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .count-card {
+      background: var(--ink-black);
+      color: var(--bg-white);
+      padding: 10px 4px;
+      border: 1px solid #262626;
+    }
+
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .count-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #CCCCCC;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Details Section */
+    .details-block {
+      margin: 16px 0;
+    }
+
+    .detail-item {
+      margin-bottom: 16px;
+    }
+
+    .detail-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted-grey);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink-black);
+      line-height: 1.25;
+    }
+
+    .detail-sub {
+      font-size: 0.78rem;
+      color: var(--charcoal);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* Dress Code & Evening Note Boxes */
+    .dresscode-card,
+    .spirits-card {
+      margin: 18px 0;
+      padding: 16px 14px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-white);
+    }
+
+    .spirits-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.4;
+      color: var(--ink-black);
+      margin-top: 4px;
+    }
+
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch.black { background: #0A0A0A; }
+    .swatch.white { background: #FFFFFF; }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 14px 18px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink-black);
+      color: var(--bg-white);
+      border: 1px solid var(--ink-black);
+    }
+
+    .btn-primary:hover {
+      background: #262626;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink-black);
+      border: 1px solid var(--ink-black);
+    }
+
+    .btn-secondary:hover {
+      background: var(--ink-black);
+      color: var(--bg-white);
+    }
+
+    .signoff {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+    }
+
+    .xoxo {
+      font-family: 'Playfair Display', serif;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="invite-wrapper">
+    <div class="ribbon-top-left"></div>
+    <div class="ribbon-top-right"></div>
+
+    <!-- Satin Bow Illustration -->
+    <svg class="bow-header" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M58 32C44 12 14 8 10 24C6 38 34 42 58 34Z" fill="#0A0A0A"/>
+      <path d="M62 32C76 12 106 8 110 24C114 38 86 42 62 34Z" fill="#0A0A0A"/>
+      <path d="M55 36L34 62L44 64L59 38Z" fill="#171717"/>
+      <path d="M65 36L86 62L76 64L61 38Z" fill="#171717"/>
+      <rect x="53" y="26" width="14" height="14" rx="4" fill="#050505"/>
+    </svg>
+
+    <p class="eyebrow">You Are Cordially Invited To</p>
+    <p class="gossip-tag">Spotted on the Upper East Side...</p>
+    <h1 class="main-title">Midnight<br>Elegance</h1>
+    <p class="sub-script">A Black &amp; White 18th Birthday Affair</p>
+
+    <div class="pearl-divider">
+      <span class="pearl-line"></span>
+      <span class="pearl"></span>
+      <span class="pearl lg"></span>
+      <span class="pearl"></span>
+      <span class="pearl-line"></span>
+    </div>
+
+    <div class="honoree-box">
+      <p class="honoree-kicker">Celebrating</p>
+      <div class="honoree-name">Titi</div>
+      <span class="milestone-badge">Turning Eighteen • 18</span>
+    </div>
+
+    <!-- MAIN PHOTO (img1): Change .jpg to .png if needed -->
+    <figure class="hero-photo-frame">
+      <img src="img1.jpg" alt="Titi">
+      <figcaption class="photo-caption">Chapter XVIII — Midnight Elegance Edition</figcaption>
+    </figure>
+
+    <!-- Live Countdown -->
+    <div class="countdown-grid" id="countdown">
+      <div class="count-card">
+        <span class="count-num" id="days">00</span>
+        <span class="count-label">Days</span>
+      </div>
+      <div class="count-card">
+        <span class="count-num" id="hours">00</span>
+        <span class="count-label">Hours</span>
+      </div>
+      <div class="count-card">
+        <span class="count-num" id="minutes">00</span>
+        <span class="count-label">Mins</span>
+      </div>
+      <div class="count-card">
+        <span class="count-num" id="seconds">00</span>
+        <span class="count-label">Secs</span>
+      </div>
+    </div>
+
+    <div class="details-block">
+      <div class="detail-item">
+        <p class="detail-label">When</p>
+        <p class="detail-value">Monday, 7th December 2026</p>
+        <p class="detail-sub">From 7:00 PM (19h00) Onwards</p>
+      </div>
+
+      <div class="detail-item">
+        <p class="detail-label">Where</p>
+        <p class="detail-value">Ground2air</p>
+        <p class="detail-sub">Beau Vallon, Mahébourg</p>
+      </div>
+    </div>
+
+    <div class="dresscode-card">
+      <p class="detail-label">Theme &amp; Dress Code</p>
+      <p class="detail-value" style="font-size: 1.15rem;">Black &amp; White</p>
+      <p class="detail-sub">Upper East Side Classy — Strictly Black &amp; White</p>
+      <div class="swatches" title="Black &amp; White">
+        <span class="swatch black"></span>
+        <span class="swatch white"></span>
+      </div>
+    </div>
+
+    <!-- 2-PHOTO STRIP (img2 & img3): Change .jpg to .png if needed -->
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="img2.jpg" alt="Titi Celebration">
+      </div>
+      <div class="photo-card">
+        <img src="img3.jpg" alt="Midnight Elegance Vibe">
+      </div>
+    </div>
+
+    <!-- Evening Spirits / BYOB Note -->
+    <div class="spirits-card">
+      <p class="detail-label">Evening Spirits</p>
+      <p class="spirits-quote">“Feel free to bring your preferred bottle or favorite drink to toast the night.”</p>
+      <p class="detail-sub">18+ for alcohol — please drink responsibly</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://maps.app.goo.gl/kfLB66yrbLKUGqpd7" target="_blank" rel="noopener noreferrer">
+        📍 Open Location in Google Maps
+      </a>
+
+      <a class="btn btn-secondary" href="https://wa.me/23057563682?text=Hi%20Titi!%20I'd%20love%20to%20RSVP%20for%20your%2018th%20Birthday%20on%207%20December%20at%20Ground2air." target="_blank" rel="noopener noreferrer">
+        🥂 RSVP via WhatsApp
+      </a>
+    </div>
+
+    <div class="pearl-divider" style="margin-top: 26px;">
+      <span class="pearl-line"></span>
+      <span class="pearl"></span>
+      <span class="pearl lg"></span>
+      <span class="pearl"></span>
+      <span class="pearl-line"></span>
+    </div>
+
+    <p class="signoff">
+      A night to remember long after the lights fade.
+      <span class="xoxo">EIGHTEEN • TITI</span>
+    </p>
+  </main>
+
+  <script>
+    // Target: Monday, Dec 7, 2026 at 19:00 Mauritius Time (UTC+4)
+    const eventDate = new Date("2026-12-07T19:00:00+04:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div style="grid-column: 1 / -1; padding: 12px; background: #0A0A0A; color: #FFFFFF; font-family: \'Playfair Display\', serif; letter-spacing: 0.1em;">TONIGHT IS THE NIGHT 🥂</div>';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
